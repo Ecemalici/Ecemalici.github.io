@@ -1,5 +1,5 @@
-// Two small classifiers that run in the browser. Weights: data/models.json?v=e1a40532
-// The text cleaning below must match the training script exactly.
+// Two small classifiers that run in the browser. Weights: data/models.json
+// The text cleaning below must match training/train.py exactly.
 const STOP = new Set("the a an is are was were to of in on for and or it this that be with at by do does did has have had can i me my we you your her she ecem s please what how".split(" "));
 const clean = (s) => s.toLowerCase().replaceAll("a/b", "ab").replaceAll("e-", "e")
   .replace(/[^a-z0-9ğüşöçıâ ]/g, " ").replace(/\s+/g, " ").trim();
@@ -104,7 +104,7 @@ for (const q of ["Has she run A/B tests?", "Tell me about the bus project", "Why
 }
 ask("Has she run A/B tests?");
 
-// Basket demo: item-item similarity from data/basket.json?v=9ddfdd78
+// Basket demo: item-item similarity from data/basket.json
 fetch("data/basket.json?v=9ddfdd78").then((r) => r.json()).then(({ names, near }) => {
   const shelf = document.getElementById("shelf");
   const next = document.getElementById("next");
