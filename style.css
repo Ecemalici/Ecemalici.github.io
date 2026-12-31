@@ -1,0 +1,113 @@
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2212}
+:root{color-scheme:dark;--ink:#fff;--grey:#a8a8a8;--line:#333;--mid:#7d7d7d;--blue:#4a5dff;--link:#8b99ff;--gutter:clamp(18px,4.5vw,64px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:#000}
+body{margin:0;background:#000;color:var(--ink);font:17px/1.55 "Instrument Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ol,figure{margin:0;padding:0}
+h1,h2{font-weight:500;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,80px)}
+h2{font-size:clamp(30px,3.5vw,48px)}
+h3{font-size:19px;font-weight:600;line-height:1.3}
+img,svg{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+section,footer{padding:clamp(80px,11vw,160px) var(--gutter) 0;max-width:1440px;margin:auto}
+.note{color:var(--grey);font-size:15px}
+.cap{margin-top:14px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#000;padding:10px;z-index:9}
+
+header{position:sticky;top:0;z-index:5;background:#000;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 max(var(--gutter),calc((100vw - 1440px)/2 + var(--gutter)))}
+header a{display:inline-block;padding:16px 0;text-decoration:none}
+.name{font-weight:600}
+nav{display:flex;gap:clamp(14px,2.4vw,34px)}
+
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,50px);align-items:center;padding-top:10px}
+.intro p{margin-top:24px;font-size:19px;max-width:32em}
+.links{display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:600}
+.links a{padding:8px 0}
+figcaption{color:var(--grey);font-size:15px;text-align:right;margin-top:10px}
+.burst{max-height:78vh}
+
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,7vw,110px);align-items:center}
+.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.flip>.text{order:2}
+.text>*+*{margin-top:22px}
+.text p,.rain>p,.shock p{max-width:62ch}
+
+.columns{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1vw,14px);align-items:end}
+.columns div{display:grid;gap:8px;align-content:end}
+.columns b{font-size:clamp(20px,2.5vw,34px);font-weight:500}
+.columns i{height:calc(var(--h)*10.5px);background:var(--mid)}
+.columns .on i{background:var(--blue)}
+.columns span{font-size:15px;line-height:1.3;min-height:2.6em}
+
+.uplift>*+*{margin-top:18px}
+.figure strong{font-size:72px;font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--link);margin-right:4px}
+.uplift label{display:block;font-weight:600}
+output{color:var(--link)}
+input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--blue);cursor:pointer}
+
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+.facts div{border-top:1px solid var(--line);padding-top:12px}
+.facts dt{font-size:36px;font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.facts dd{color:var(--grey);font-size:15px}
+.cohort{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-size:15px;margin-left:-2px}
+caption{text-align:left;font-size:15px;color:var(--grey);padding-bottom:12px}
+.cohort th,.cohort td{font-weight:400;text-align:center;padding:0;height:44px}
+.cohort tr>:first-child{width:78px;text-align:left;color:var(--grey)}
+.cohort tfoot *{height:30px;color:var(--grey)}
+
+.rain>p{margin-top:20px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,7vw,110px);margin:54px 0}
+.two>div{border-top:1px solid var(--mid);padding-top:18px}
+.huge{font-size:clamp(90px,14.5vw,210px);line-height:1.1;letter-spacing:-.05em;color:var(--link)}
+.bars{display:grid;gap:11px;margin-top:26px;font-size:15px}
+.bars div{display:grid;grid-template-columns:96px 1fr;align-items:center}
+.bars dd{display:flex;align-items:center;gap:9px}
+.bars i{height:20px;background:var(--mid)}
+.bars .on{background:var(--blue)}
+.answer{font-size:clamp(22px,2.3vw,30px);line-height:1.25;letter-spacing:-.01em}
+
+.head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(36px,7vw,110px)}
+.rides{position:relative;margin-top:44px}
+.mark{position:absolute;left:62.5%;top:22%;color:var(--link);font-weight:600}
+.years{display:flex;justify-content:space-between;max-width:none!important;color:var(--grey);font-size:15px;margin:8px 0 24px}
+
+.before{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(36px,7vw,110px);align-items:center}
+.before img{max-width:340px}
+.before p{margin-top:18px;max-width:58ch}
+
+.jobs{list-style:none;margin-top:36px}
+.jobs li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:10px clamp(30px,6vw,90px);padding:26px 0;border-top:1px solid var(--line)}
+.jobs li>p{max-width:64ch}
+
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,110px);margin-top:36px}
+.interests p{margin-top:16px;max-width:52ch}
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 30px;align-content:start}
+.cv dt{font-weight:600}
+.cv dd{margin-top:6px}
+
+footer{padding-bottom:90px}
+footer p{margin-top:14px;font-size:clamp(19px,2vw,26px);overflow-wrap:anywhere}
+
+@media(max-width:900px){
+  .hero,.split,.flip,.head,.two,.before,.about{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:28px}
+  .flip>.text{order:0}
+  .burst{max-height:none}
+  .columns i{height:calc(var(--h)*6.5px)}
+}
+@media(max-width:560px){
+  header{flex-wrap:wrap;gap:0 20px;padding-top:6px}
+  header a{padding:9px 0}
+  nav{width:100%;justify-content:space-between}
+  html{scroll-padding-top:104px}
+  .jobs li,.cv{grid-template-columns:minmax(0,1fr)}
+  .cohort{font-size:12px;border-spacing:1px}
+  .cohort th,.cohort td{height:30px}
+  .cohort tr>:first-child{width:56px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
