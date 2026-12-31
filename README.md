@@ -4,4 +4,6 @@ My personal website: data science projects, experience and contact details.
 
 Live at [ecemalici.github.io](https://ecemalici.github.io/).
 
-Plain HTML, CSS and a little JavaScript, with no build step. Typeface: Instrument Sans ([licence](fonts/LICENSE.txt)).
+Plain HTML, CSS and JavaScript, with no build step. The two question models and the product recommender run in the browser from the files in `data/`.
+
+Typefaces: JetBrains Mono ([licence](fonts/LICENSE-jetbrains-mono.txt)) and Instrument Sans ([licence](fonts/LICENSE-instrument-sans.txt)).
