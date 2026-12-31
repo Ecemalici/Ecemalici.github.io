@@ -1,4 +1,4 @@
-// Two small classifiers that run in the browser. Weights: data/models.json
+// Two small classifiers that run in the browser. Weights: data/models.json?v=e1a40532
 // The text cleaning below must match the training script exactly.
 const STOP = new Set("the a an is are was were to of in on for and or it this that be with at by do does did has have had can i me my we you your her she ecem s please what how".split(" "));
 const clean = (s) => s.toLowerCase().replaceAll("a/b", "ab").replaceAll("e-", "e")
@@ -39,7 +39,7 @@ const best = (p) => p.indexOf(Math.max(...p));
 const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text ?? "", className: cls ?? "" });
 
 let M;
-const ready = fetch("data/models.json").then((r) => r.json()).then((d) => {
+const ready = fetch("data/models.json?v=e1a40532").then((r) => r.json()).then((d) => {
   for (const m of [d.nb, d.lr]) m.index = new Map(m.v.map((t, i) => [t, i]));
   M = d;
 });
@@ -104,8 +104,8 @@ for (const q of ["Has she run A/B tests?", "Tell me about the bus project", "Why
 }
 ask("Has she run A/B tests?");
 
-// Basket demo: item-item similarity from data/basket.json
-fetch("data/basket.json").then((r) => r.json()).then(({ names, near }) => {
+// Basket demo: item-item similarity from data/basket.json?v=9ddfdd78
+fetch("data/basket.json?v=9ddfdd78").then((r) => r.json()).then(({ names, near }) => {
   const shelf = document.getElementById("shelf");
   const next = document.getElementById("next");
   const find = document.getElementById("find");
